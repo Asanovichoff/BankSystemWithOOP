@@ -10,14 +10,16 @@ public class Customer {
     private String lastName;
     private String email;
     private String phoneNumber;
+    private String address;
     private List<String> accountIds;
 
-    public Customer(String firstName, String lastName, String email, String phoneNumber) {
+    public Customer(String firstName, String lastName, String email, String phoneNumber, String address) {
         this.customerId = UUID.randomUUID().toString();
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
+        this.address = address;
         this.accountIds = new ArrayList<>();
     }
     public String getCustomerId() {
@@ -48,6 +50,12 @@ public class Customer {
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+    public String getAddress() {
+        return address;
+    }
+    public void setAddress(String address) {
+        this.address = address;
+    }
     // Return a copy to protect internal state (encapsulation)
     public List<String> getAccountIds() {
         return new ArrayList<>(accountIds);
@@ -61,4 +69,17 @@ public class Customer {
     public void removeAccount(String accountId) {
         accountIds.remove(accountId);
     }
+    @Override
+    public String toString() {
+        return "Customer{" +
+               "customerId='" + customerId + '\'' +
+               ", name='" + firstName + " " + lastName + '\'' +
+               ", email='" + email + '\'' +
+               ", phoneNumber='" + phoneNumber + '\'' +
+               ", address='" + address + '\'' +
+               ", accountCount=" + accountIds.size() +
+               '}';
+    }
+
+    
 } 
